@@ -5,18 +5,37 @@ import {
   developmentCatalogue,
   developmentUsers,
 } from "./development-fixtures.js";
+import { hashPassword } from "../src/modules/auth/password.js";
+function createSeedClient(): PrismaClient {
+  const url = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
+  if (url === undefined) {
+    return new PrismaClient();
+  }
+  return new PrismaClient({
+    datasources: {
+      db: { url },
+    },
+  });
+}
+
+const seedTransactionOptions = {
+  maxWait: 10_000,
+  timeout: 60_000,
+} satisfies Parameters<PrismaClient["$transaction"]>[1];
 
 async function main(): Promise<void> {
   assertDevelopmentSeed(process.env.NODE_ENV);
-  const prisma = new PrismaClient();
+  const prisma = createSeedClient();
   try {
     await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       for (const fixture of developmentUsers) {
+        const passwordHash = await hashPassword(fixture.password);
         await tx.user.upsert({
           where: { id: fixture.id },
           create: {
             id: fixture.id,
             email: fixture.email,
+            passwordHash,
             authProvider: fixture.authProvider,
             authSubject: fixture.authSubject,
             locale: fixture.locale,
@@ -24,6 +43,7 @@ async function main(): Promise<void> {
           },
           update: {
             email: fixture.email,
+            passwordHash,
             authProvider: fixture.authProvider,
             authSubject: fixture.authSubject,
             locale: fixture.locale,
@@ -159,7 +179,7 @@ async function main(): Promise<void> {
           })),
         });
       }
-    });
+    }, seedTransactionOptions);
   } finally {
     await prisma.$disconnect();
   }

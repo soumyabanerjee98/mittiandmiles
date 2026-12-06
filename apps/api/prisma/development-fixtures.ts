@@ -13,6 +13,7 @@ export type DevelopmentUserFixture = {
   id: string;
   email: string;
   authProvider: "development";
+  password: string;
   authSubject: string;
   locale: string;
   roles: readonly DevelopmentRoleGrant[];
@@ -24,6 +25,7 @@ export const developmentUsers: readonly DevelopmentUserFixture[] = [
   {
     id: "11111111-1111-4111-8111-111111111111",
     email: "dev.traveller@example.com",
+    password: "123456",
     authProvider: "development",
     authSubject: "dev-traveller",
     locale: "en",
@@ -33,6 +35,7 @@ export const developmentUsers: readonly DevelopmentUserFixture[] = [
   {
     id: "22222222-2222-4222-8222-222222222222",
     email: "dev.host@example.com",
+    password: "123456",
     authProvider: "development",
     authSubject: "dev-host",
     locale: "en",
@@ -45,6 +48,7 @@ export const developmentUsers: readonly DevelopmentUserFixture[] = [
   {
     id: "88888888-8888-4888-8888-888888888888",
     email: "dev.other@example.com",
+    password: "123456",
     authProvider: "development",
     authSubject: "dev-other",
     locale: "en",
@@ -54,6 +58,7 @@ export const developmentUsers: readonly DevelopmentUserFixture[] = [
   {
     id: "33333333-3333-4333-8333-333333333333",
     email: "dev.operations@example.com",
+    password: "123456",
     authProvider: "development",
     authSubject: "dev-operations",
     locale: "en",
@@ -62,6 +67,7 @@ export const developmentUsers: readonly DevelopmentUserFixture[] = [
   {
     id: "66666666-6666-4666-8666-666666666666",
     email: "dev.support@example.com",
+    password: "123456",
     authProvider: "development",
     authSubject: "dev-support",
     locale: "en",
@@ -70,6 +76,7 @@ export const developmentUsers: readonly DevelopmentUserFixture[] = [
   {
     id: "55555555-5555-4555-8555-555555555555",
     email: "dev.verification@example.com",
+    password: "123456",
     authProvider: "development",
     authSubject: "dev-verification",
     locale: "en",
@@ -78,6 +85,7 @@ export const developmentUsers: readonly DevelopmentUserFixture[] = [
   {
     id: "44444444-4444-4444-8444-444444444444",
     email: "dev.finance@example.com",
+    password: "123456",
     authProvider: "development",
     authSubject: "dev-finance",
     locale: "en",
@@ -86,6 +94,7 @@ export const developmentUsers: readonly DevelopmentUserFixture[] = [
   {
     id: "77777777-7777-4777-8777-777777777777",
     email: "dev.super@example.com",
+    password: "123456",
     authProvider: "development",
     authSubject: "dev-super",
     locale: "en",
